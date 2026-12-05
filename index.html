@@ -6,20 +6,23 @@
   <title>Mel la Tricologue</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="theme-color" content="#5f7a61">
+  <!-- Couleur de thème mise à jour pour le rose poudré -->
+  <meta name="theme-color" content="#e3c7c2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <style>
     :root {
-      --bg: #f8f5f0;
+      /* NOUVELLE PALETTE PLUS DOUCE : ROSE POUDRÉ & TERRACOTTA */
+      --bg: #fcfaf7; /* Fond très crème */
       --card: rgba(255, 255, 255, 0.93);
-      --primary: #5f7a61;
-      --primary-dark: #485e4a;
-      --accent: #c87d55;
-      --text: #2f2e2c;
-      --muted: #78746d;
-      --border: #e6dfd5;
-      --danger: #c0392b;
+      --primary: #e3c7c2; /* Rose poudré doux */
+      --primary-dark: #d6b4af; /* Rose poudré plus soutenu */
+      --accent: #c87d55; /* Terracotta (inchangé, se marie bien) */
+      --text: #4a4947; /* Gris chaud plus foncé pour le texte */
+      --muted: #9c9992; /* Gris chaud moyen */
+      --border: #f0e8dd; /* Bordure crème */
+      --danger: #e74c3c; /* Rouge alerte (inchangé) */
+      --success: #8fa891; /* Vert sauge en touche d'accentuation */
     }
 
     * {
@@ -40,43 +43,37 @@
       transition: background-image 0.3s ease;
     }
 
-    body.bg-compteur {
-      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-compteur.jpg');
-    }
-
-    body.bg-projets {
-      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-projets.jpg');
-    }
-
-    body.bg-reserve {
-      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-reserve.jpg');
-    }
-
-    body.bg-outils {
-      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-outils.jpg');
-    }
+    /* Arrière-plans par onglet (à Mel de choisir les images, ici juste la couleur de fond) */
+    body.bg-compteur { background-color: var(--bg); }
+    body.bg-projets { background-color: var(--bg); }
+    body.bg-reserve { background-color: var(--bg); }
+    body.bg-outils { background-color: var(--bg); }
 
     header {
-      background-color: var(--primary);
-      color: white;
+      background-color: var(--primary-dark);
+      color: #fff;
       padding: 16px 20px;
       text-align: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     header p {
-      margin: 3px 0 0;
-      font-size: 0.8rem;
-      opacity: 0.9;
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.95;
     }
 
     .container {
@@ -91,58 +88,64 @@
 
     .tab-content.active {
       display: block;
-      animation: fadeIn 0.2s ease-in-out;
+      animation: fadeIn 0.25s ease-in-out;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--card);
       backdrop-filter: blur(4px);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
     }
 
     h2 {
       margin-top: 0;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--primary-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       color: var(--muted);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px;
+      padding: 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 1rem;
-      margin-bottom: 12px;
-      background: #fcfaf7;
+      margin-bottom: 16px;
+      background: #fff;
       color: var(--text);
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
     }
 
     button {
-      background-color: var(--primary);
-      color: white;
+      background-color: var(--primary-dark);
+      color: #fff;
       border: none;
-      padding: 12px 18px;
-      border-radius: 12px;
+      padding: 14px 20px;
+      border-radius: 14px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
@@ -151,17 +154,19 @@
     }
 
     button:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     button.secondary {
-      background-color: #ece6dd;
+      background-color: #f4efe8; /* Beige lin */
       color: var(--text);
     }
+    button.secondary:hover { background-color: #ede7de; }
 
     button.accent {
-      background-color: var(--accent);
+      background-color: var(--accent); /* Terracotta */
     }
+    button.accent:hover { background-color: #b8724c; }
 
     button.danger {
       background-color: var(--danger);
@@ -174,16 +179,17 @@
       padding: 8px 12px;
       font-size: 0.85rem;
       width: auto;
+      background-color: var(--primary);
     }
 
-    /* COMPTEUR STYLES */
+    /* --- COMPTEUR --- */
     .counter-box {
       text-align: center;
-      padding: 20px 14px;
+      padding: 25px 16px;
     }
 
     .counter-number {
-      font-size: 4.5rem;
+      font-size: 5rem;
       font-weight: 800;
       color: var(--primary-dark);
       line-height: 1;
@@ -192,52 +198,55 @@
     }
 
     .big-plus-btn {
-      height: 110px;
-      font-size: 1.8rem;
-      border-radius: 20px;
+      height: 120px;
+      font-size: 2rem;
+      border-radius: 24px;
+      /* Dégradé doux rose pour le bouton principal */
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      box-shadow: 0 6px 15px rgba(95, 122, 97, 0.3);
-      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(227, 199, 194, 0.3);
+      margin-bottom: 16px;
     }
+    .big-plus-btn:active { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
 
     .counter-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .sub-counter {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #f4efe8;
-      padding: 12px 16px;
-      border-radius: 12px;
-      margin-top: 10px;
+      background: #f4efe8; /* Beige lin */
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-top: 12px;
     }
 
     .sub-counter-btns {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
 
     .sub-counter-btns button {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       padding: 0;
-      font-size: 1.2rem;
+      font-size: 1.4rem;
+      background-color: var(--primary);
     }
 
-    /* LIST ITEMS */
+    /* --- LISTES --- */
     .item-card {
       display: flex;
-      gap: 12px;
+      gap: 16px;
       align-items: flex-start;
       border-bottom: 1px solid var(--border);
-      padding: 12px;
-      margin-bottom: 10px;
-      border-radius: 12px;
+      padding: 16px 0;
+      margin-bottom: 4px;
       transition: background-color 0.15s;
     }
 
@@ -246,25 +255,28 @@
     }
 
     .item-card.clickable:hover {
-      background-color: #f4efe8;
+      background-color: #fcfaf7;
     }
 
     .item-card.selected-proj {
-      background-color: #ebf2ec;
-      border: 1px solid var(--primary);
+      background-color: #fdf6f5; /* Rose très pâle */
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .item-card:last-child {
+      border-bottom: none;
       margin-bottom: 0;
     }
 
     .item-thumb {
-      width: 75px;
-      height: 75px;
-      border-radius: 10px;
+      width: 80px;
+      height: 80px;
+      border-radius: 14px;
       object-fit: cover;
-      background: #eae4db;
+      background: #f0e8dd;
       flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
 
     .item-info {
@@ -273,116 +285,121 @@
 
     .item-title {
       font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text);
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 600;
-      background: #e3ebe4;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
+      background: #e3ebe4; /* Vert sauge doux */
+      color: #6c7e6d;
+      margin-bottom: 6px;
     }
 
     .badge.termine {
-      background: #f5e6de;
-      color: var(--accent);
+      background: #fdf6f5; /* Rose très pâle */
+      color: var(--accent); /* Terracotta */
     }
 
-    /* SUB-TABS RÉSERVE */
+    /* --- RÉSERVE --- */
     .pill-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .pill-btn {
-      background: #e8e1d7;
+      background: #f4efe8; /* Beige lin */
       color: var(--text);
-      padding: 10px;
-      border-radius: 10px;
+      padding: 12px;
+      border-radius: 12px;
     }
 
     .pill-btn.active {
-      background: var(--primary);
-      color: white;
+      background-color: var(--primary-dark);
+      color: #fff;
     }
 
-    /* CONVERSION TABLE */
+    /* --- OUTILS & LIENS --- */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     th, td {
-      padding: 8px;
+      padding: 12px 8px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
 
     th {
-      background: #f4efe8;
+      background: #f4efe8; /* Beige lin */
       color: var(--primary-dark);
-    }
-
-    /* BOTTOM NAV */
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px;
-      z-index: 200;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-    }
-
-    .nav-item {
-      background: none;
-      color: var(--muted);
-      padding: 4px;
-      font-size: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-weight: 600;
-    }
-
-    .nav-item span.icon {
-      font-size: 1.4rem;
-    }
-
-    .nav-item.active {
-      color: var(--primary);
     }
 
     .quick-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
     .quick-links a {
       display: block;
       text-align: center;
-      padding: 12px;
+      padding: 16px;
       background: #f4efe8;
       color: var(--text);
       text-decoration: none;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 1rem;
       border: 1px solid var(--border);
+      transition: background-color 0.2s;
+    }
+    .quick-links a:hover { background-color: #ede7de; }
+
+    /* --- NAVIGATION --- */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 10px 4px;
+      z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 6px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-item span.icon {
+      font-size: 1.6rem;
+    }
+
+    .nav-item.active {
+      color: var(--accent); /* Terracotta pour l'onglet actif */
     }
   </style>
 </head>
@@ -390,19 +407,19 @@
 
 <header>
   <h1>🧶 Mel la Tricologue</h1>
-  <p>Atelier de tricot, rangs & réserve</p>
+  <p>Compteur de rangs & réserve de tricot</p>
 </header>
 
 <div class="container">
 
-  <!-- ONGLET 1 : COMPTEUR & PROJET EN COURS -->
+  <!-- ONGLET 1 : COMPTEUR -->
   <div id="tab-compteur" class="tab-content active">
     <div class="card counter-box">
       <label for="active-project-select">Projet en cours sur les aiguilles :</label>
       <select id="active-project-select" onchange="loadCounterForProject()"></select>
-      <div id="active-project-gear" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 6px;"></div>
+      <div id="active-project-gear" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;"></div>
 
-      <div style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">RANGS TOTAUX</div>
+      <div style="font-size: 0.9rem; color: var(--muted); margin-top: 10px;">RANGS TOTAUX</div>
       <div class="counter-number" id="main-count">0</div>
 
       <button class="big-plus-btn" onclick="updateMainCount(1)">+ 1 RANG</button>
@@ -414,23 +431,23 @@
 
       <div class="sub-counter">
         <div style="text-align: left;">
-          <div style="font-weight: 700; font-size: 0.95rem;">Répétition / Motif</div>
-          <div style="font-size: 0.8rem; color: var(--muted);">Ex. : torsade aux 6 rangs</div>
+          <div style="font-weight: 700; font-size: 1rem;">Répétition / Motif</div>
+          <div style="font-size: 0.85rem; color: var(--muted);">Ex. : torsade aux 6 rangs</div>
         </div>
         <div class="sub-counter-btns">
           <button class="secondary" onclick="updateSubCount(-1)">-</button>
-          <span id="sub-count" style="font-size: 1.4rem; font-weight: 800; min-width: 32px; text-align: center;">0</span>
+          <span id="sub-count" style="font-size: 1.6rem; font-weight: 800; min-width: 35px; text-align: center;">0</span>
           <button onclick="updateSubCount(1)">+</button>
         </div>
       </div>
-      <button class="secondary" style="margin-top: 8px; padding: 8px; font-size: 0.85rem;" onclick="resetSubCount()">Réinitialiser le motif</button>
+      <button class="secondary" style="margin-top: 12px; padding: 10px; font-size: 0.9rem;" onclick="resetSubCount()">Réinitialiser le motif</button>
     </div>
 
     <!-- BLOC-NOTES DU PROJET EN COURS -->
     <div class="card">
       <h2>
         <span>📝 Notes du projet</span>
-        <span id="notes-saved-badge" style="font-size: 0.75rem; font-weight: 500; color: var(--primary);">Sauvegardé ✓</span>
+        <span id="notes-saved-badge" style="font-size: 0.8rem; font-weight: 500; color: var(--success); display: none;">Enregistré ✓</span>
       </h2>
       <label for="active-project-status">Statut du projet</label>
       <select id="active-project-status" onchange="updateActiveProjectStatus()">
@@ -440,13 +457,13 @@
       </select>
 
       <label for="active-project-notes">Mes notes (patron, diminutions, aiguilles, taille...)</label>
-      <textarea id="active-project-notes" rows="4" placeholder="Écris ici tes notes pour ce projet (ex. : Diminuer 1 maille tous les 6 rangs, aiguilles 4.5 mm...)" oninput="updateActiveProjectNotes()"></textarea>
+      <textarea id="active-project-notes" rows="5" placeholder="Écris ici tes notes pour ce projet (ex. : Diminuer 1 maille tous les 6 rangs, aiguilles 4.5 mm...)" oninput="updateActiveProjectNotes()"></textarea>
     </div>
 
     <!-- CHRONOMÈTRE -->
     <div class="card" style="text-align: center;">
       <h2 style="justify-content: center;">⏱️ Temps de tricot</h2>
-      <div id="timer-display" style="font-size: 2rem; font-weight: 700; margin: 10px 0; font-variant-numeric: tabular-nums;">00:00:00</div>
+      <div id="timer-display" style="font-size: 2.5rem; font-weight: 700; margin: 12px 0; font-variant-numeric: tabular-nums;">00:00:00</div>
       <div class="counter-controls">
         <button id="timer-btn" onclick="toggleTimer()">Démarrer</button>
         <button class="secondary" onclick="resetTimer()">Réinitialiser</button>
@@ -459,7 +476,7 @@
     <div class="card">
       <h2>➕ Nouveau projet</h2>
       <label>Nom du projet</label>
-      <input type="text" id="proj-name" placeholder="Ex. : Chandail Islandais, Bas en laine...">
+      <input type="text" id="proj-name" placeholder="Ex. : Chandail Islandais, Chaussettes Mel">
 
       <label>Statut</label>
       <select id="proj-status">
@@ -472,7 +489,7 @@
       <input type="text" id="proj-gear" placeholder="Ex. : Circulaires 4.5 mm - Mérinos">
 
       <label>Notes (patron, taille, modifications)</label>
-      <textarea id="proj-notes" rows="2" placeholder="Ex. : Monter 120 mailles, côtes 2/2..."></textarea>
+      <textarea id="proj-notes" rows="2" placeholder="Ex. : Monter 120 m, côtes 2/2..."></textarea>
 
       <label>Photo du projet (optionnel)</label>
       <input type="file" id="proj-photo" accept="image/*">
@@ -482,7 +499,7 @@
 
     <div class="card">
       <h2>📂 Mes Projets</h2>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0;">Touche un projet pour l'ouvrir dans le compteur et ses notes :</p>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Touche un projet pour l'ouvrir dans le compteur et ses notes :</p>
       <div id="projects-list"></div>
     </div>
   </div>
@@ -499,7 +516,7 @@
       <div class="card">
         <h2>➕ Ajouter une laine</h2>
         <label>Marque & Nom de la laine</label>
-        <input type="text" id="yarn-name" placeholder="Ex. : Drops Merino Extra Fine">
+        <input type="text" id="yarn-name" placeholder="Ex. : Drops Lima, Malabrigo Rios">
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
           <div>
@@ -571,7 +588,7 @@
     <div class="card">
       <h2>📐 Calculateur d'échantillon</h2>
       <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Calcule combien de mailles monter selon ton carré de 10 cm :</p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
         <div>
           <label>Mailles pour 10 cm</label>
           <input type="number" id="calc-gauge" placeholder="Ex. : 20" oninput="calculateStitches()">
@@ -581,7 +598,7 @@
           <input type="number" id="calc-width" placeholder="Ex. : 52" oninput="calculateStitches()">
         </div>
       </div>
-      <div id="calc-result" style="background: #e3ebe4; padding: 14px; border-radius: 12px; text-align: center; font-weight: 700; color: var(--primary-dark);">
+      <div id="calc-result" style="background: #fdf6f5; padding: 16px; border-radius: 12px; text-align: center; font-weight: 700; color: var(--accent); margin-top: 12px;">
         Entre tes mesures ci-dessus
       </div>
     </div>
@@ -678,7 +695,9 @@
 
   // NAVIGATION ONGLETS & FOND D'ÉCRAN
   function applyBackgroundForTab(tabName) {
+    // Supprime les anciennes classes de fond
     document.body.classList.remove('bg-compteur', 'bg-projets', 'bg-reserve', 'bg-outils');
+    // Ajoute la nouvelle classe du fond actuel
     document.body.classList.add('bg-' + tabName);
   }
 
@@ -710,7 +729,7 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
-        const maxDim = 450;
+        const maxDim = 500; // Augmenté un peu pour une meilleure qualité photo
         let w = img.width, h = img.height;
         if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
         else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
@@ -765,14 +784,20 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  let notesSaveTimeout;
   function updateActiveProjectNotes() {
     const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
     if (!proj) return;
     proj.notes = document.getElementById('active-project-notes').value;
-    saveData();
-    renderProjects();
+    
     const badge = document.getElementById('notes-saved-badge');
-    badge.textContent = 'Enregistré ✓';
+    badge.style.display = 'inline';
+    clearTimeout(notesSaveTimeout);
+    notesSaveTimeout = setTimeout(() => {
+      badge.style.display = 'none';
+      saveData(); // Sauvegarde finale après l'arrêt de la frappe
+      renderProjects();
+    }, 1000);
   }
 
   function updateActiveProjectStatus() {
@@ -907,7 +932,7 @@
     appData.projects.forEach(p => {
       const isSelected = p.id === appData.selectedProjectId;
       const badgeClass = p.status === 'Terminé' ? 'badge termine' : 'badge';
-      const imgHtml = p.photo ? `<img src="${p.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧶</div>`;
+      const imgHtml = p.photo ? `<img src="${p.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background-color:#f0e8dd;color:#c87d55;">🧶</div>`;
       list.innerHTML += `
         <div class="item-card clickable ${isSelected ? 'selected-proj' : ''}" onclick="openProject('${p.id}')">
           ${imgHtml}
@@ -915,9 +940,9 @@
             <span class="${badgeClass}">${p.status}</span> • <strong>${p.count} rangs</strong>
             <div class="item-title">${p.name}</div>
             ${p.gear ? `<div style="font-size:0.85rem;color:var(--muted);">🥢 ${p.gear}</div>` : ''}
-            ${p.notes ? `<div style="font-size:0.85rem;margin-top:4px;white-space:pre-line;">📝 ${p.notes}</div>` : ''}
-            <div style="margin-top:10px; display:flex; gap:8px;">
-              <button class="small-btn" onclick="event.stopPropagation(); openProject('${p.id}')">Ouvrir</button>
+            ${p.notes ? `<div style="font-size:0.85rem;margin-top:4px;white-space:pre-line;color:var(--text);">📝 ${p.notes}</div>` : ''}
+            <div style="margin-top:10px; display:flex; gap:10px;">
+              <button class="small-btn" style="background-color:var(--primary-dark);" onclick="event.stopPropagation(); openProject('${p.id}')">Ouvrir</button>
               <button class="danger" onclick="deleteProject(event, '${p.id}')">Supprimer</button>
             </div>
           </div>
@@ -966,7 +991,7 @@
     }
     list.innerHTML = '';
     appData.yarns.forEach(y => {
-      const imgHtml = y.photo ? `<img src="${y.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧵</div>`;
+      const imgHtml = y.photo ? `<img src="${y.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background-color:#f0e8dd;color:#c87d55;">🧵</div>`;
       list.innerHTML += `
         <div class="item-card">
           ${imgHtml}
