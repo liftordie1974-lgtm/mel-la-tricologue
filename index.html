@@ -6,23 +6,21 @@
   <title>Mel la Tricologue</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
-  <!-- Couleur de thème mise à jour pour le rose poudré -->
   <meta name="theme-color" content="#e3c7c2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <style>
     :root {
-      /* NOUVELLE PALETTE PLUS DOUCE : ROSE POUDRÉ & TERRACOTTA */
-      --bg: #fcfaf7; /* Fond très crème */
-      --card: rgba(255, 255, 255, 0.93);
-      --primary: #e3c7c2; /* Rose poudré doux */
-      --primary-dark: #d6b4af; /* Rose poudré plus soutenu */
-      --accent: #c87d55; /* Terracotta (inchangé, se marie bien) */
-      --text: #4a4947; /* Gris chaud plus foncé pour le texte */
-      --muted: #9c9992; /* Gris chaud moyen */
-      --border: #f0e8dd; /* Bordure crème */
-      --danger: #e74c3c; /* Rouge alerte (inchangé) */
-      --success: #8fa891; /* Vert sauge en touche d'accentuation */
+      --bg: #fcfaf7;
+      --card: rgba(255, 255, 255, 0.94);
+      --primary: #e3c7c2;
+      --primary-dark: #d6b4af;
+      --accent: #c87d55;
+      --text: #4a4947;
+      --muted: #9c9992;
+      --border: #f0e8dd;
+      --danger: #e74c3c;
+      --success: #8fa891;
     }
 
     * {
@@ -43,7 +41,6 @@
       transition: background-image 0.3s ease;
     }
 
-    /* Arrière-plans par onglet (à Mel de choisir les images, ici juste la couleur de fond) */
     body.bg-compteur { background-color: var(--bg); }
     body.bg-projets { background-color: var(--bg); }
     body.bg-reserve { background-color: var(--bg); }
@@ -135,6 +132,7 @@
       color: var(--text);
       transition: border-color 0.2s;
     }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -158,14 +156,16 @@
     }
 
     button.secondary {
-      background-color: #f4efe8; /* Beige lin */
+      background-color: #f4efe8;
       color: var(--text);
     }
+
     button.secondary:hover { background-color: #ede7de; }
 
     button.accent {
-      background-color: var(--accent); /* Terracotta */
+      background-color: var(--accent);
     }
+
     button.accent:hover { background-color: #b8724c; }
 
     button.danger {
@@ -180,6 +180,44 @@
       font-size: 0.85rem;
       width: auto;
       background-color: var(--primary);
+    }
+
+    /* FILTRES DE CATÉGORIE PROJETS */
+    .category-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      width: auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f4efe8;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fdf6f5;
+      color: var(--accent);
+      border: 1px solid #f2dcd7;
+      margin-right: 6px;
+      margin-bottom: 6px;
     }
 
     /* --- COMPTEUR --- */
@@ -201,12 +239,10 @@
       height: 120px;
       font-size: 2rem;
       border-radius: 24px;
-      /* Dégradé doux rose pour le bouton principal */
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       box-shadow: 0 4px 12px rgba(227, 199, 194, 0.3);
       margin-bottom: 16px;
     }
-    .big-plus-btn:active { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
 
     .counter-controls {
       display: grid;
@@ -219,7 +255,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #f4efe8; /* Beige lin */
+      background: #f4efe8;
       padding: 14px 18px;
       border-radius: 14px;
       margin-top: 12px;
@@ -259,7 +295,7 @@
     }
 
     .item-card.selected-proj {
-      background-color: #fdf6f5; /* Rose très pâle */
+      background-color: #fdf6f5;
       border-radius: 12px;
       padding: 16px;
     }
@@ -296,14 +332,14 @@
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
-      background: #e3ebe4; /* Vert sauge doux */
+      background: #e3ebe4;
       color: #6c7e6d;
       margin-bottom: 6px;
     }
 
     .badge.termine {
-      background: #fdf6f5; /* Rose très pâle */
-      color: var(--accent); /* Terracotta */
+      background: #fdf6f5;
+      color: var(--accent);
     }
 
     /* --- RÉSERVE --- */
@@ -315,7 +351,7 @@
     }
 
     .pill-btn {
-      background: #f4efe8; /* Beige lin */
+      background: #f4efe8;
       color: var(--text);
       padding: 12px;
       border-radius: 12px;
@@ -340,7 +376,7 @@
     }
 
     th {
-      background: #f4efe8; /* Beige lin */
+      background: #f4efe8;
       color: var(--primary-dark);
     }
 
@@ -363,6 +399,7 @@
       border: 1px solid var(--border);
       transition: background-color 0.2s;
     }
+
     .quick-links a:hover { background-color: #ede7de; }
 
     /* --- NAVIGATION --- */
@@ -399,7 +436,7 @@
     }
 
     .nav-item.active {
-      color: var(--accent); /* Terracotta pour l'onglet actif */
+      color: var(--accent);
     }
   </style>
 </head>
@@ -417,7 +454,7 @@
     <div class="card counter-box">
       <label for="active-project-select">Projet en cours sur les aiguilles :</label>
       <select id="active-project-select" onchange="loadCounterForProject()"></select>
-      <div id="active-project-gear" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;"></div>
+      <div id="active-project-meta" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;"></div>
 
       <div style="font-size: 0.9rem; color: var(--muted); margin-top: 10px;">RANGS TOTAUX</div>
       <div class="counter-number" id="main-count">0</div>
@@ -476,14 +513,30 @@
     <div class="card">
       <h2>➕ Nouveau projet</h2>
       <label>Nom du projet</label>
-      <input type="text" id="proj-name" placeholder="Ex. : Chandail Islandais, Chaussettes Mel">
+      <input type="text" id="proj-name" placeholder="Ex. : Tuque côtes anglaises, Bas rayés...">
 
-      <label>Statut</label>
-      <select id="proj-status">
-        <option value="En cours">En cours 🧶</option>
-        <option value="En pause">En pause ⏸️</option>
-        <option value="Terminé">Terminé ✅</option>
-      </select>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div>
+          <label>Catégorie (ce qu'elle tricote)</label>
+          <select id="proj-category">
+            <option value="Tuques">Tuques</option>
+            <option value="Gilets enfants">Gilets enfants</option>
+            <option value="Foulard">Foulard</option>
+            <option value="Bas">Bas</option>
+            <option value="Mitaines">Mitaines</option>
+            <option value="Pantoufles">Pantoufles</option>
+            <option value="Autres">Autres</option>
+          </select>
+        </div>
+        <div>
+          <label>Statut</label>
+          <select id="proj-status">
+            <option value="En cours">En cours 🧶</option>
+            <option value="En pause">En pause ⏸️</option>
+            <option value="Terminé">Terminé ✅</option>
+          </select>
+        </div>
+      </div>
 
       <label>Aiguilles & Laine utilisées</label>
       <input type="text" id="proj-gear" placeholder="Ex. : Circulaires 4.5 mm - Mérinos">
@@ -499,7 +552,8 @@
 
     <div class="card">
       <h2>📂 Mes Projets</h2>
-      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Touche un projet pour l'ouvrir dans le compteur et ses notes :</p>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Filtre par type de tricot ou touche un projet pour l'ouvrir :</p>
+      <div class="category-filter-bar" id="category-filter-bar"></div>
       <div id="projects-list"></div>
     </div>
   </div>
@@ -675,15 +729,34 @@
 </nav>
 
 <script>
+  const CATEGORIES = [
+    'Tuques',
+    'Gilets enfants',
+    'Foulard',
+    'Bas',
+    'Mitaines',
+    'Pantoufles',
+    'Autres'
+  ];
+
   // DONNÉES LOCALES
   let appData = JSON.parse(localStorage.getItem('mel_tricologue_data')) || {
     projects: [
-      { id: 'default', name: 'Mon tricot actuel', status: 'En cours', gear: '', notes: '', photo: '', count: 0, subCount: 0 }
+      { id: 'default', name: 'Mon tricot actuel', category: 'Tuques', status: 'En cours', gear: '', notes: '', photo: '', count: 0, subCount: 0 }
     ],
     yarns: [],
     needles: [],
     selectedProjectId: 'default'
   };
+
+  // Assure qu'anciens projets ont bien une catégorie par défaut
+  appData.projects = appData.projects.map(p => ({
+    category: 'Autres',
+    ...p,
+    category: p.category || 'Autres'
+  }));
+
+  let activeCategoryFilter = 'Tous';
 
   function saveData() {
     try {
@@ -695,9 +768,7 @@
 
   // NAVIGATION ONGLETS & FOND D'ÉCRAN
   function applyBackgroundForTab(tabName) {
-    // Supprime les anciennes classes de fond
     document.body.classList.remove('bg-compteur', 'bg-projets', 'bg-reserve', 'bg-outils');
-    // Ajoute la nouvelle classe du fond actuel
     document.body.classList.add('bg-' + tabName);
   }
 
@@ -729,7 +800,7 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
-        const maxDim = 500; // Augmenté un peu pour une meilleure qualité photo
+        const maxDim = 500;
         let w = img.width, h = img.height;
         if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
         else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
@@ -754,7 +825,7 @@
     appData.projects.forEach(p => {
       const opt = document.createElement('option');
       opt.value = p.id;
-      opt.textContent = `${p.name} (${p.count} rangs)`;
+      opt.textContent = `[${p.category}] ${p.name} (${p.count} rangs)`;
       if (p.id === appData.selectedProjectId) opt.selected = true;
       sel.appendChild(opt);
     });
@@ -770,7 +841,10 @@
       document.getElementById('sub-count').textContent = proj.subCount || 0;
       document.getElementById('active-project-notes').value = proj.notes || '';
       document.getElementById('active-project-status').value = proj.status || 'En cours';
-      document.getElementById('active-project-gear').textContent = proj.gear ? `🥢 ${proj.gear}` : '';
+      const metaParts = [];
+      if (proj.category) metaParts.push(`🏷️ ${proj.category}`);
+      if (proj.gear) metaParts.push(`🥢 ${proj.gear}`);
+      document.getElementById('active-project-meta').textContent = metaParts.join(' • ');
     }
     saveData();
     renderProjects();
@@ -789,13 +863,13 @@
     const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
     if (!proj) return;
     proj.notes = document.getElementById('active-project-notes').value;
-    
+
     const badge = document.getElementById('notes-saved-badge');
     badge.style.display = 'inline';
     clearTimeout(notesSaveTimeout);
     notesSaveTimeout = setTimeout(() => {
       badge.style.display = 'none';
-      saveData(); // Sauvegarde finale après l'arrêt de la frappe
+      saveData();
       renderProjects();
     }, 1000);
   }
@@ -883,10 +957,46 @@
     btn.classList.remove('accent');
   }
 
-  // GESTION PROJETS
+  // GESTION PROJETS & CATÉGORIES
+  function setCategoryFilter(cat) {
+    activeCategoryFilter = cat;
+    renderCategoryFilters();
+    renderProjects();
+  }
+
+  function updateProjectCategory(event, id, newCat) {
+    event.stopPropagation();
+    const proj = appData.projects.find(p => p.id === id);
+    if (!proj) return;
+    proj.category = newCat;
+    saveData();
+    renderCategoryFilters();
+    renderProjects();
+    renderProjectSelector();
+  }
+
+  function renderCategoryFilters() {
+    const bar = document.getElementById('category-filter-bar');
+    if (!bar) return;
+    const allOptions = ['Tous', ...CATEGORIES];
+    bar.innerHTML = '';
+    allOptions.forEach(cat => {
+      const count = cat === 'Tous'
+        ? appData.projects.length
+        : appData.projects.filter(p => (p.category || 'Autres') === cat).length;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `cat-pill ${activeCategoryFilter === cat ? 'active' : ''}`;
+      btn.textContent = `${cat} (${count})`;
+      btn.onclick = () => setCategoryFilter(cat);
+      bar.appendChild(btn);
+    });
+  }
+
   function addProject() {
     const name = document.getElementById('proj-name').value.trim();
     if (!name) { alert("Entre un nom de projet !"); return; }
+    const category = document.getElementById('proj-category').value;
     const status = document.getElementById('proj-status').value;
     const gear = document.getElementById('proj-gear').value.trim();
     const notes = document.getElementById('proj-notes').value.trim();
@@ -895,13 +1005,14 @@
     compressImage(file, (photoData) => {
       const newProj = {
         id: 'proj_' + Date.now(),
-        name, status, gear, notes,
+        name, category, status, gear, notes,
         photo: photoData,
         count: 0,
         subCount: 0
       };
       appData.projects.unshift(newProj);
       appData.selectedProjectId = newProj.id;
+      activeCategoryFilter = 'Tous';
       saveData();
 
       document.getElementById('proj-name').value = '';
@@ -909,6 +1020,7 @@
       document.getElementById('proj-notes').value = '';
       document.getElementById('proj-photo').value = '';
 
+      renderCategoryFilters();
       renderProjects();
       renderProjectSelector();
       switchTab('compteur');
@@ -922,6 +1034,7 @@
     appData.projects = appData.projects.filter(p => p.id !== id);
     if (appData.selectedProjectId === id) appData.selectedProjectId = appData.projects[0].id;
     saveData();
+    renderCategoryFilters();
     renderProjects();
     renderProjectSelector();
   }
@@ -929,19 +1042,42 @@
   function renderProjects() {
     const list = document.getElementById('projects-list');
     list.innerHTML = '';
-    appData.projects.forEach(p => {
+
+    const filtered = activeCategoryFilter === 'Tous'
+      ? appData.projects
+      : appData.projects.filter(p => (p.category || 'Autres') === activeCategoryFilter);
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted);text-align:center;">Aucun projet dans la catégorie « ${activeCategoryFilter} ».</p>`;
+      return;
+    }
+
+    filtered.forEach(p => {
       const isSelected = p.id === appData.selectedProjectId;
       const badgeClass = p.status === 'Terminé' ? 'badge termine' : 'badge';
-      const imgHtml = p.photo ? `<img src="${p.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background-color:#f0e8dd;color:#c87d55;">🧶</div>`;
+      const imgHtml = p.photo
+        ? `<img src="${p.photo}" class="item-thumb">`
+        : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background-color:#f0e8dd;color:#c87d55;">🧶</div>`;
+
+      const catSelectOptions = CATEGORIES.map(cat =>
+        `<option value="${cat}" ${(p.category || 'Autres') === cat ? 'selected' : ''}>${cat}</option>`
+      ).join('');
+
       list.innerHTML += `
         <div class="item-card clickable ${isSelected ? 'selected-proj' : ''}" onclick="openProject('${p.id}')">
           ${imgHtml}
           <div class="item-info">
+            <span class="cat-badge">${p.category || 'Autres'}</span>
             <span class="${badgeClass}">${p.status}</span> • <strong>${p.count} rangs</strong>
             <div class="item-title">${p.name}</div>
             ${p.gear ? `<div style="font-size:0.85rem;color:var(--muted);">🥢 ${p.gear}</div>` : ''}
             ${p.notes ? `<div style="font-size:0.85rem;margin-top:4px;white-space:pre-line;color:var(--text);">📝 ${p.notes}</div>` : ''}
-            <div style="margin-top:10px; display:flex; gap:10px;">
+            <div style="margin-top:10px;" onclick="event.stopPropagation();">
+              <select style="width:auto; padding:6px 10px; font-size:0.85rem; margin-bottom:8px;" onchange="updateProjectCategory(event, '${p.id}', this.value)">
+                ${catSelectOptions}
+              </select>
+            </div>
+            <div style="margin-top:4px; display:flex; gap:10px;">
               <button class="small-btn" style="background-color:var(--primary-dark);" onclick="event.stopPropagation(); openProject('${p.id}')">Ouvrir</button>
               <button class="danger" onclick="deleteProject(event, '${p.id}')">Supprimer</button>
             </div>
@@ -1078,6 +1214,7 @@
 
   // INITIALISATION
   applyBackgroundForTab('compteur');
+  renderCategoryFilters();
   renderProjectSelector();
   renderProjects();
   renderYarns();
