@@ -1,1 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mel la Tricologue</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#5f7a61">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --card: #ffffff;
+      --primary: #5f7a61;
+      --primary-dark: #485e4a;
+      --accent: #c87d55;
+      --text: #2f2e2c;
+      --muted: #78746d;
+      --border: #e6dfd5;
+      --danger: #c0392b;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 85px;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 16px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      background: #fcfaf7;
+      color: var(--text);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.secondary {
+      background-color: #ece6dd;
+      color: var(--text);
+    }
+
+    button.accent {
+      background-color: var(--accent);
+    }
+
+    button.danger {
+      background-color: var(--danger);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      width: auto;
+    }
+
+    /* COMPTEUR STYLES */
+    .counter-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .counter-number {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1;
+      margin: 15px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-plus-btn {
+      height: 110px;
+      font-size: 1.8rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 6px 15px rgba(95, 122, 97, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .counter-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sub-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f4efe8;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .sub-counter-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sub-counter-btns button {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      font-size: 1.2rem;
+    }
+
+    /* LIST ITEMS */
+    .item-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .item-card:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .item-thumb {
+      width: 75px;
+      height: 75px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #eae4db;
+      flex-shrink: 0;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #e3ebe4;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .badge.termine {
+      background: #f5e6de;
+      color: var(--accent);
+    }
+
+    /* SUB-TABS RÉSERVE */
+    .pill-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill-btn {
+      background: #e8e1d7;
+      color: var(--text);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* CONVERSION TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f4efe8;
+      color: var(--primary-dark);
+    }
+
+    /* BOTTOM NAV */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-item {
+      background: none;
+      color: var(--muted);
+      padding: 4px;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .nav-item span.icon {
+      font-size: 1.4rem;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-links a {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      background: #f4efe8;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧶 Mel la Tricologue</h1>
+  <p>Atelier de tricot, rangs & réserve</p>
+</header>
+
+<div class="container">
+
+  <!-- ONGLET 1 : COMPTEUR -->
+  <div id="tab-compteur" class="tab-content active">
+    <div class="card counter-box">
+      <label for="active-project-select">Projet en cours sur les aiguilles :</label>
+      <select id="active-project-select" onchange="loadCounterForProject()"></select>
+
+      <div style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">RANGS TOTAUX</div>
+      <div class="counter-number" id="main-count">0</div>
+
+      <button class="big-plus-btn" onclick="updateMainCount(1)">+ 1 RANG</button>
+
+      <div class="counter-controls">
+        <button class="secondary" onclick="updateMainCount(-1)">- 1 Rang</button>
+        <button class="secondary" onclick="resetMainCount()">Remettre à 0</button>
+      </div>
+
+      <div class="sub-counter">
+        <div style="text-align: left;">
+          <div style="font-weight: 700; font-size: 0.95rem;">Répétition / Motif</div>
+          <div style="font-size: 0.8rem; color: var(--muted);">Ex. : torsade aux 6 rangs</div>
+        </div>
+        <div class="sub-counter-btns">
+          <button class="secondary" onclick="updateSubCount(-1)">-</button>
+          <span id="sub-count" style="font-size: 1.4rem; font-weight: 800; min-width: 32px; text-align: center;">0</span>
+          <button onclick="updateSubCount(1)">+</button>
+        </div>
+      </div>
+      <button class="secondary" style="margin-top: 8px; padding: 8px; font-size: 0.85rem;" onclick="resetSubCount()">Réinitialiser le motif</button>
+    </div>
+
+    <!-- CHRONOMÈTRE -->
+    <div class="card" style="text-align: center;">
+      <h2 style="justify-content: center;">⏱️ Temps de tricot</h2>
+      <div id="timer-display" style="font-size: 2rem; font-weight: 700; margin: 10px 0; font-variant-numeric: tabular-nums;">00:00:00</div>
+      <div class="counter-controls">
+        <button id="timer-btn" onclick="toggleTimer()">Démarrer</button>
+        <button class="secondary" onclick="resetTimer()">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONGLET 2 : PROJETS -->
+  <div id="tab-projets" class="tab-content">
+    <div class="card">
+      <h2>➕ Nouveau projet</h2>
+      <label>Nom du projet</label>
+      <input type="text" id="proj-name" placeholder="Ex. : Chandail Islandais, Bas en laine...">
+
+      <label>Statut</label>
+      <select id="proj-status">
+        <option value="En cours">En cours 🧶</option>
+        <option value="En pause">En pause ⏸️</option>
+        <option value="Terminé">Terminé ✅</option>
+      </select>
+
+      <label>Aiguilles & Laine utilisées</label>
+      <input type="text" id="proj-gear" placeholder="Ex. : Circulaires 4.5 mm - Mérinos">
+
+      <label>Notes (patron, taille, modifications)</label>
+      <textarea id="proj-notes" rows="2" placeholder="Ex. : Monter 120 mailles, côtes 2/2..."></textarea>
+
+      <label>Photo du projet (optionnel)</label>
+      <input type="file" id="proj-photo" accept="image/*">
+
+      <button onclick="addProject()">Enregistrer le projet</button>
+    </div>
+
+    <div class="card">
+      <h2>📂 Mes Projets</h2>
+      <div id="projects-list"></div>
+    </div>
+  </div>
+
+  <!-- ONGLET 3 : RÉSERVE (LAINES & AIGUILLES) -->
+  <div id="tab-reserve" class="tab-content">
+    <div class="pill-tabs">
+      <button class="pill-btn active" id="btn-sub-laines" onclick="switchReserve('laines')">🧶 Mes Laines</button>
+      <button class="pill-btn" id="btn-sub-aiguilles" onclick="switchReserve('aiguilles')">🥢 Mes Aiguilles</button>
+    </div>
+
+    <!-- SOUS-SECTION LAINES -->
+    <div id="reserve-laines">
+      <div class="card">
+        <h2>➕ Ajouter une laine</h2>
+        <label>Marque & Nom de la laine</label>
+        <input type="text" id="yarn-name" placeholder="Ex. : Drops Merino Extra Fine">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label>Couleur / Bain (Lot)</label>
+            <input type="text" id="yarn-color" placeholder="Ex. : Sauge #14">
+          </div>
+          <div>
+            <label>Quantité / Métrage</label>
+            <input type="text" id="yarn-qty" placeholder="Ex. : 4 pelotes (420m)">
+          </div>
+        </div>
+
+        <label>Grosseur du fil</label>
+        <select id="yarn-weight">
+          <option value="Fingering / Chaussette (1)">Fingering / Chaussette (1)</option>
+          <option value="Sport (2)">Sport (2)</option>
+          <option value="DK (3)">DK (3)</option>
+          <option value="Worsted / Aran (4)" selected>Worsted / Aran (4)</option>
+          <option value="Bulky (5)">Bulky (5)</option>
+          <option value="Super Bulky (6)">Super Bulky (6)</option>
+        </select>
+
+        <label>Photo de la pelote ou de l'étiquette</label>
+        <input type="file" id="yarn-photo" accept="image/*">
+
+        <button onclick="addYarn()">Ajouter à ma réserve</button>
+      </div>
+
+      <div class="card">
+        <h2>🧺 Ma Réserve de Laines</h2>
+        <div id="yarns-list"></div>
+      </div>
+    </div>
+
+    <!-- SOUS-SECTION AIGUILLES -->
+    <div id="reserve-aiguilles" style="display: none;">
+      <div class="card">
+        <h2>➕ Ajouter des aiguilles / crochets</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label>Taille (mm)</label>
+            <input type="text" id="needle-size" placeholder="Ex. : 4.5 mm">
+          </div>
+          <div>
+            <label>Type</label>
+            <select id="needle-type">
+              <option value="Circulaire">Circulaire</option>
+              <option value="Droite">Droite</option>
+              <option value="Double-pointe">Double-pointe</option>
+              <option value="Crochet">Crochet</option>
+            </select>
+          </div>
+        </div>
+        <label>Longueur / Détails</label>
+        <input type="text" id="needle-note" placeholder="Ex. : Câble 80 cm, bambou">
+        <button onclick="addNeedle()">Ajouter à mon étui</button>
+      </div>
+
+      <div class="card">
+        <h2>🥢 Mon Étui à Aiguilles</h2>
+        <div id="needles-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONGLET 4 : OUTILS & CALCULS -->
+  <div id="tab-outils" class="tab-content">
+    <!-- CALCULATEUR D'ÉCHANTILLON -->
+    <div class="card">
+      <h2>📐 Calculateur d'échantillon</h2>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Calcule combien de mailles monter selon ton carré de 10 cm :</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div>
+          <label>Mailles pour 10 cm</label>
+          <input type="number" id="calc-gauge" placeholder="Ex. : 20" oninput="calculateStitches()">
+        </div>
+        <div>
+          <label>Largeur voulue (cm)</label>
+          <input type="number" id="calc-width" placeholder="Ex. : 52" oninput="calculateStitches()">
+        </div>
+      </div>
+      <div id="calc-result" style="background: #e3ebe4; padding: 14px; border-radius: 12px; text-align: center; font-weight: 700; color: var(--primary-dark);">
+        Entre tes mesures ci-dessus
+      </div>
+    </div>
+
+    <!-- LIENS UTILES -->
+    <div class="card">
+      <h2>🔗 Mes Raccourcis Tricot</h2>
+      <div class="quick-links">
+        <a href="https://www.ravelry.com" target="_blank">🧶 Ravelry</a>
+        <a href="https://www.youtube.com/results?search_query=tutoriel+tricot" target="_blank">▶️ Tutos YouTube</a>
+        <a href="https://www.garnstudio.com/home.php?cid=8" target="_blank">📖 Modèles DROPS</a>
+        <a href="https://www.pinterest.com/search/pins/?q=tricot%20patron" target="_blank">📌 Idées Pinterest</a>
+      </div>
+    </div>
+
+    <!-- TABLEAU CONVERSION AIGUILLES -->
+    <div class="card">
+      <h2>📏 Conversion des Aiguilles</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Métrique (mm)</th>
+            <th>US</th>
+            <th>UK / Canada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2.25 mm</td><td>1</td><td>13</td></tr>
+          <tr><td>2.75 mm</td><td>2</td><td>12</td></tr>
+          <tr><td>3.25 mm</td><td>3</td><td>10</td></tr>
+          <tr><td>3.50 mm</td><td>4</td><td>-</td></tr>
+          <tr><td>3.75 mm</td><td>5</td><td>9</td></tr>
+          <tr><td>4.00 mm</td><td>6</td><td>8</td></tr>
+          <tr><td>4.50 mm</td><td>7</td><td>7</td></tr>
+          <tr><td>5.00 mm</td><td>8</td><td>6</td></tr>
+          <tr><td>5.50 mm</td><td>9</td><td>5</td></tr>
+          <tr><td>6.00 mm</td><td>10</td><td>4</td></tr>
+          <tr><td>6.50 mm</td><td>10.5</td><td>3</td></tr>
+          <tr><td>8.00 mm</td><td>11</td><td>0</td></tr>
+          <tr><td>9.00 mm</td><td>13</td><td>00</td></tr>
+          <tr><td>10.00 mm</td><td>15</td><td>000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SAUVEGARDE -->
+    <div class="card">
+      <h2>💾 Sauvegarde de sécurité</h2>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Exporte tes projets et ta réserve dans un fichier pour ne jamais rien perdre.</p>
+      <button class="secondary" onclick="exportData()">Télécharger une copie de sauvegarde</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION DU BAS -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('compteur', this)">
+    <span class="icon">🔢</span>
+    <span>Compteur</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('projets', this)">
+    <span class="icon">🧶</span>
+    <span>Projets</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('reserve', this)">
+    <span class="icon">🧺</span>
+    <span>Réserve</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('outils', this)">
+    <span class="icon">📐</span>
+    <span>Outils</span>
+  </button>
+</nav>
+
+<script>
+  // DONNÉES LOCALES
+  let appData = JSON.parse(localStorage.getItem('mel_tricologue_data')) || {
+    projects: [
+      { id: 'default', name: 'Mon tricot actuel', status: 'En cours', gear: '', notes: '', photo: '', count: 0, subCount: 0 }
+    ],
+    yarns: [],
+    needles: [],
+    selectedProjectId: 'default'
+  };
+
+  function saveData() {
+    try {
+      localStorage.setItem('mel_tricologue_data', JSON.stringify(appData));
+    } catch (e) {
+      alert("Mémoire pleine (trop de grosses photos). Essaie de supprimer d'anciens éléments ou d'exporter une sauvegarde.");
+    }
+  }
+
+  // NAVIGATION ONGLETS
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function switchReserve(type) {
+    document.getElementById('reserve-laines').style.display = type === 'laines' ? 'block' : 'none';
+    document.getElementById('reserve-aiguilles').style.display = type === 'aiguilles' ? 'block' : 'none';
+    document.getElementById('btn-sub-laines').classList.toggle('active', type === 'laines');
+    document.getElementById('btn-sub-aiguilles').classList.toggle('active', type === 'aiguilles');
+  }
+
+  // COMPRESSION IMAGE AUTOMATIQUE
+  function compressImage(file, callback) {
+    if (!file) { callback(''); return; }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxDim = 450;
+        let w = img.width, h = img.height;
+        if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
+        else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // GESTION COMPTEUR
+  function vibrate() {
+    if (navigator.vibrate) navigator.vibrate(25);
+  }
+
+  function renderProjectSelector() {
+    const sel = document.getElementById('active-project-select');
+    sel.innerHTML = '';
+    appData.projects.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${p.count} rangs)`;
+      if (p.id === appData.selectedProjectId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    loadCounterForProject();
+  }
+
+  function loadCounterForProject() {
+    const sel = document.getElementById('active-project-select');
+    appData.selectedProjectId = sel.value;
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId) || appData.projects[0];
+    if (proj) {
+      document.getElementById('main-count').textContent = proj.count || 0;
+      document.getElementById('sub-count').textContent = proj.subCount || 0;
+    }
+    saveData();
+  }
+
+  function updateMainCount(delta) {
+    vibrate();
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
+    if (!proj) return;
+    proj.count = Math.max(0, (proj.count || 0) + delta);
+    document.getElementById('main-count').textContent = proj.count;
+    saveData();
+    renderProjectSelector();
+    renderProjects();
+  }
+
+  function resetMainCount() {
+    if (!confirm("Remettre le compteur de rangs à 0 ?")) return;
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
+    if (proj) {
+      proj.count = 0;
+      document.getElementById('main-count').textContent = 0;
+      saveData();
+      renderProjectSelector();
+      renderProjects();
+    }
+  }
+
+  function updateSubCount(delta) {
+    vibrate();
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
+    if (!proj) return;
+    proj.subCount = Math.max(0, (proj.subCount || 0) + delta);
+    document.getElementById('sub-count').textContent = proj.subCount;
+    saveData();
+  }
+
+  function resetSubCount() {
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
+    if (proj) {
+      proj.subCount = 0;
+      document.getElementById('sub-count').textContent = 0;
+      saveData();
+    }
+  }
+
+  // CHRONOMÈTRE
+  let timerSeconds = 0;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    const btn = document.getElementById('timer-btn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = 'Reprendre';
+      btn.classList.remove('accent');
+    } else {
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const hrs = String(Math.floor(timerSeconds / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((timerSeconds % 3600) / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${hrs}:${mins}:${secs}`;
+      }, 1000);
+      btn.textContent = 'Pause';
+      btn.classList.add('accent');
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerSeconds = 0;
+    document.getElementById('timer-display').textContent = '00:00:00';
+    const btn = document.getElementById('timer-btn');
+    btn.textContent = 'Démarrer';
+    btn.classList.remove('accent');
+  }
+
+  // GESTION PROJETS
+  function addProject() {
+    const name = document.getElementById('proj-name').value.trim();
+    if (!name) { alert("Entre un nom de projet !"); return; }
+    const status = document.getElementById('proj-status').value;
+    const gear = document.getElementById('proj-gear').value.trim();
+    const notes = document.getElementById('proj-notes').value.trim();
+    const file = document.getElementById('proj-photo').files[0];
+
+    compressImage(file, (photoData) => {
+      const newProj = {
+        id: 'proj_' + Date.now(),
+        name, status, gear, notes,
+        photo: photoData,
+        count: 0,
+        subCount: 0
+      };
+      appData.projects.unshift(newProj);
+      appData.selectedProjectId = newProj.id;
+      saveData();
+
+      document.getElementById('proj-name').value = '';
+      document.getElementById('proj-gear').value = '';
+      document.getElementById('proj-notes').value = '';
+      document.getElementById('proj-photo').value = '';
+
+      renderProjects();
+      renderProjectSelector();
+    });
+  }
+
+  function deleteProject(id) {
+    if (appData.projects.length <= 1) { alert("Garde au moins un projet actif !"); return; }
+    if (!confirm("Supprimer ce projet ?")) return;
+    appData.projects = appData.projects.filter(p => p.id !== id);
+    if (appData.selectedProjectId === id) appData.selectedProjectId = appData.projects[0].id;
+    saveData();
+    renderProjects();
+    renderProjectSelector();
+  }
+
+  function renderProjects() {
+    const list = document.getElementById('projects-list');
+    list.innerHTML = '';
+    appData.projects.forEach(p => {
+      const badgeClass = p.status === 'Terminé' ? 'badge termine' : 'badge';
+      const imgHtml = p.photo ? `<img src="${p.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧶</div>`;
+      list.innerHTML += `
+        <div class="item-card">
+          ${imgHtml}
+          <div class="item-info">
+            <span class="${badgeClass}">${p.status}</span> • <strong>${p.count} rangs</strong>
+            <div class="item-title">${p.name}</div>
+            ${p.gear ? `<div style="font-size:0.85rem;color:var(--muted);">🥢 ${p.gear}</div>` : ''}
+            ${p.notes ? `<div style="font-size:0.85rem;margin-top:4px;">${p.notes}</div>` : ''}
+            <div style="margin-top:8px;">
+              <button class="danger" onclick="deleteProject('${p.id}')">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // GESTION LAINES
+  function addYarn() {
+    const name = document.getElementById('yarn-name').value.trim();
+    if (!name) { alert("Entre le nom ou la marque de la laine !"); return; }
+    const color = document.getElementById('yarn-color').value.trim();
+    const qty = document.getElementById('yarn-qty').value.trim();
+    const weight = document.getElementById('yarn-weight').value;
+    const file = document.getElementById('yarn-photo').files[0];
+
+    compressImage(file, (photoData) => {
+      appData.yarns.unshift({
+        id: 'yarn_' + Date.now(),
+        name, color, qty, weight,
+        photo: photoData
+      });
+      saveData();
+
+      document.getElementById('yarn-name').value = '';
+      document.getElementById('yarn-color').value = '';
+      document.getElementById('yarn-qty').value = '';
+      document.getElementById('yarn-photo').value = '';
+      renderYarns();
+    });
+  }
+
+  function deleteYarn(id) {
+    if (!confirm("Retirer cette laine de la réserve ?")) return;
+    appData.yarns = appData.yarns.filter(y => y.id !== id);
+    saveData();
+    renderYarns();
+  }
+
+  function renderYarns() {
+    const list = document.getElementById('yarns-list');
+    if (appData.yarns.length === 0) {
+      list.innerHTML = '<p style="color:var(--muted);text-align:center;">Aucune laine enregistrée pour le moment.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    appData.yarns.forEach(y => {
+      const imgHtml = y.photo ? `<img src="${y.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧵</div>`;
+      list.innerHTML += `
+        <div class="item-card">
+          ${imgHtml}
+          <div class="item-info">
+            <span class="badge">${y.weight}</span>
+            <div class="item-title">${y.name}</div>
+            <div style="font-size:0.85rem;color:var(--muted);">
+              ${y.color ? `Couleur/Lot : ${y.color}<br>` : ''}
+              ${y.qty ? `Quantité : ${y.qty}` : ''}
+            </div>
+            <div style="margin-top:8px;">
+              <button class="danger" onclick="deleteYarn('${y.id}')">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // GESTION AIGUILLES
+  function addNeedle() {
+    const size = document.getElementById('needle-size').value.trim();
+    if (!size) { alert("Entre la taille (ex. : 4.5 mm)"); return; }
+    const type = document.getElementById('needle-type').value;
+    const note = document.getElementById('needle-note').value.trim();
+
+    appData.needles.push({ id: 'ndl_' + Date.now(), size, type, note });
+    saveData();
+
+    document.getElementById('needle-size').value = '';
+    document.getElementById('needle-note').value = '';
+    renderNeedles();
+  }
+
+  function deleteNeedle(id) {
+    appData.needles = appData.needles.filter(n => n.id !== id);
+    saveData();
+    renderNeedles();
+  }
+
+  function renderNeedles() {
+    const list = document.getElementById('needles-list');
+    if (appData.needles.length === 0) {
+      list.innerHTML = '<p style="color:var(--muted);text-align:center;">Aucune aiguille enregistrée.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    appData.needles.forEach(n => {
+      list.innerHTML += `
+        <div class="item-card" style="align-items:center;">
+          <div class="item-info">
+            <div class="item-title">${n.size} — ${n.type}</div>
+            ${n.note ? `<div style="font-size:0.85rem;color:var(--muted);">${n.note}</div>` : ''}
+          </div>
+          <button class="danger" onclick="deleteNeedle('${n.id}')">✕</button>
+        </div>
+      `;
+    });
+  }
+
+  // CALCULATEUR ÉCHANTILLON
+  function calculateStitches() {
+    const gauge = parseFloat(document.getElementById('calc-gauge').value);
+    const width = parseFloat(document.getElementById('calc-width').value);
+    const res = document.getElementById('calc-result');
+    if (gauge > 0 && width > 0) {
+      const total = Math.round((gauge / 10) * width);
+      res.innerHTML = `Il faut monter environ <span style="font-size:1.3rem;">${total} mailles</span>`;
+    } else {
+      res.textContent = 'Entre tes mesures ci-dessus';
+    }
+  }
+
+  // EXPORTATION DONNÉES
+  function exportData() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", "sauvegarde_mel_tricologue.json");
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+  }
+
+  // INITIALISATION
+  renderProjectSelector();
+  renderProjects();
+  renderYarns();
+  renderNeedles();
+</script>
+
+</body>
+</html>
