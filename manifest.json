@@ -1,1 +1,16 @@
-
+{
+  "name": "Mel la Tricologue",
+  "short_name": "Tricologue",
+  "description": "Compteur de rangs, projets et réserve de tricot pour Mel",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f5f0",
+  "theme_color": "#5f7a61",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
