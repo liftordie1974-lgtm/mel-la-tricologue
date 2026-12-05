@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mel la Tricologue</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
   <meta name="theme-color" content="#5f7a61">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <style>
     :root {
       --bg: #f8f5f0;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.93);
       --primary: #5f7a61;
       --primary-dark: #485e4a;
       --accent: #c87d55;
@@ -31,8 +32,28 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       padding-bottom: 85px;
+      transition: background-image 0.3s ease;
+    }
+
+    body.bg-compteur {
+      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-compteur.jpg');
+    }
+
+    body.bg-projets {
+      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-projets.jpg');
+    }
+
+    body.bg-reserve {
+      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-reserve.jpg');
+    }
+
+    body.bg-outils {
+      background-image: linear-gradient(rgba(248, 245, 240, 0.82), rgba(248, 245, 240, 0.82)), url('bg-outils.jpg');
     }
 
     header {
@@ -80,6 +101,7 @@
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(4px);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 16px;
@@ -148,10 +170,16 @@
       width: auto;
     }
 
+    button.small-btn {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      width: auto;
+    }
+
     /* COMPTEUR STYLES */
     .counter-box {
       text-align: center;
-      padding: 20px 10px;
+      padding: 20px 14px;
     }
 
     .counter-number {
@@ -207,14 +235,27 @@
       gap: 12px;
       align-items: flex-start;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      transition: background-color 0.15s;
+    }
+
+    .item-card.clickable {
+      cursor: pointer;
+    }
+
+    .item-card.clickable:hover {
+      background-color: #f4efe8;
+    }
+
+    .item-card.selected-proj {
+      background-color: #ebf2ec;
+      border: 1px solid var(--primary);
     }
 
     .item-card:last-child {
-      border-bottom: none;
       margin-bottom: 0;
-      padding-bottom: 0;
     }
 
     .item-thumb {
@@ -354,11 +395,12 @@
 
 <div class="container">
 
-  <!-- ONGLET 1 : COMPTEUR -->
+  <!-- ONGLET 1 : COMPTEUR & PROJET EN COURS -->
   <div id="tab-compteur" class="tab-content active">
     <div class="card counter-box">
       <label for="active-project-select">Projet en cours sur les aiguilles :</label>
       <select id="active-project-select" onchange="loadCounterForProject()"></select>
+      <div id="active-project-gear" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 6px;"></div>
 
       <div style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">RANGS TOTAUX</div>
       <div class="counter-number" id="main-count">0</div>
@@ -382,6 +424,23 @@
         </div>
       </div>
       <button class="secondary" style="margin-top: 8px; padding: 8px; font-size: 0.85rem;" onclick="resetSubCount()">Réinitialiser le motif</button>
+    </div>
+
+    <!-- BLOC-NOTES DU PROJET EN COURS -->
+    <div class="card">
+      <h2>
+        <span>📝 Notes du projet</span>
+        <span id="notes-saved-badge" style="font-size: 0.75rem; font-weight: 500; color: var(--primary);">Sauvegardé ✓</span>
+      </h2>
+      <label for="active-project-status">Statut du projet</label>
+      <select id="active-project-status" onchange="updateActiveProjectStatus()">
+        <option value="En cours">En cours 🧶</option>
+        <option value="En pause">En pause ⏸️</option>
+        <option value="Terminé">Terminé ✅</option>
+      </select>
+
+      <label for="active-project-notes">Mes notes (patron, diminutions, aiguilles, taille...)</label>
+      <textarea id="active-project-notes" rows="4" placeholder="Écris ici tes notes pour ce projet (ex. : Diminuer 1 maille tous les 6 rangs, aiguilles 4.5 mm...)" oninput="updateActiveProjectNotes()"></textarea>
     </div>
 
     <!-- CHRONOMÈTRE -->
@@ -423,6 +482,7 @@
 
     <div class="card">
       <h2>📂 Mes Projets</h2>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0;">Touche un projet pour l'ouvrir dans le compteur et ses notes :</p>
       <div id="projects-list"></div>
     </div>
   </div>
@@ -579,19 +639,19 @@
 
 <!-- NAVIGATION DU BAS -->
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="switchTab('compteur', this)">
+  <button class="nav-item active" id="nav-compteur" onclick="switchTab('compteur', this)">
     <span class="icon">🔢</span>
     <span>Compteur</span>
   </button>
-  <button class="nav-item" onclick="switchTab('projets', this)">
+  <button class="nav-item" id="nav-projets" onclick="switchTab('projets', this)">
     <span class="icon">🧶</span>
     <span>Projets</span>
   </button>
-  <button class="nav-item" onclick="switchTab('reserve', this)">
+  <button class="nav-item" id="nav-reserve" onclick="switchTab('reserve', this)">
     <span class="icon">🧺</span>
     <span>Réserve</span>
   </button>
-  <button class="nav-item" onclick="switchTab('outils', this)">
+  <button class="nav-item" id="nav-outils" onclick="switchTab('outils', this)">
     <span class="icon">📐</span>
     <span>Outils</span>
   </button>
@@ -616,12 +676,23 @@
     }
   }
 
-  // NAVIGATION ONGLETS
+  // NAVIGATION ONGLETS & FOND D'ÉCRAN
+  function applyBackgroundForTab(tabName) {
+    document.body.classList.remove('bg-compteur', 'bg-projets', 'bg-reserve', 'bg-outils');
+    document.body.classList.add('bg-' + tabName);
+  }
+
   function switchTab(tabName, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + tabName).classList.add('active');
-    btn.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const targetNav = document.getElementById('nav-' + tabName);
+      if (targetNav) targetNav.classList.add('active');
+    }
+    applyBackgroundForTab(tabName);
   }
 
   function switchReserve(type) {
@@ -653,7 +724,7 @@
     reader.readAsDataURL(file);
   }
 
-  // GESTION COMPTEUR
+  // GESTION COMPTEUR & PROJET ACTIF
   function vibrate() {
     if (navigator.vibrate) navigator.vibrate(25);
   }
@@ -678,8 +749,38 @@
     if (proj) {
       document.getElementById('main-count').textContent = proj.count || 0;
       document.getElementById('sub-count').textContent = proj.subCount || 0;
+      document.getElementById('active-project-notes').value = proj.notes || '';
+      document.getElementById('active-project-status').value = proj.status || 'En cours';
+      document.getElementById('active-project-gear').textContent = proj.gear ? `🥢 ${proj.gear}` : '';
     }
     saveData();
+    renderProjects();
+  }
+
+  function openProject(id) {
+    appData.selectedProjectId = id;
+    saveData();
+    renderProjectSelector();
+    switchTab('compteur');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateActiveProjectNotes() {
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
+    if (!proj) return;
+    proj.notes = document.getElementById('active-project-notes').value;
+    saveData();
+    renderProjects();
+    const badge = document.getElementById('notes-saved-badge');
+    badge.textContent = 'Enregistré ✓';
+  }
+
+  function updateActiveProjectStatus() {
+    const proj = appData.projects.find(p => p.id === appData.selectedProjectId);
+    if (!proj) return;
+    proj.status = document.getElementById('active-project-status').value;
+    saveData();
+    renderProjects();
   }
 
   function updateMainCount(delta) {
@@ -785,10 +886,12 @@
 
       renderProjects();
       renderProjectSelector();
+      switchTab('compteur');
     });
   }
 
-  function deleteProject(id) {
+  function deleteProject(event, id) {
+    event.stopPropagation();
     if (appData.projects.length <= 1) { alert("Garde au moins un projet actif !"); return; }
     if (!confirm("Supprimer ce projet ?")) return;
     appData.projects = appData.projects.filter(p => p.id !== id);
@@ -802,18 +905,20 @@
     const list = document.getElementById('projects-list');
     list.innerHTML = '';
     appData.projects.forEach(p => {
+      const isSelected = p.id === appData.selectedProjectId;
       const badgeClass = p.status === 'Terminé' ? 'badge termine' : 'badge';
       const imgHtml = p.photo ? `<img src="${p.photo}" class="item-thumb">` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧶</div>`;
       list.innerHTML += `
-        <div class="item-card">
+        <div class="item-card clickable ${isSelected ? 'selected-proj' : ''}" onclick="openProject('${p.id}')">
           ${imgHtml}
           <div class="item-info">
             <span class="${badgeClass}">${p.status}</span> • <strong>${p.count} rangs</strong>
             <div class="item-title">${p.name}</div>
             ${p.gear ? `<div style="font-size:0.85rem;color:var(--muted);">🥢 ${p.gear}</div>` : ''}
-            ${p.notes ? `<div style="font-size:0.85rem;margin-top:4px;">${p.notes}</div>` : ''}
-            <div style="margin-top:8px;">
-              <button class="danger" onclick="deleteProject('${p.id}')">Supprimer</button>
+            ${p.notes ? `<div style="font-size:0.85rem;margin-top:4px;white-space:pre-line;">📝 ${p.notes}</div>` : ''}
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button class="small-btn" onclick="event.stopPropagation(); openProject('${p.id}')">Ouvrir</button>
+              <button class="danger" onclick="deleteProject(event, '${p.id}')">Supprimer</button>
             </div>
           </div>
         </div>
@@ -947,6 +1052,7 @@
   }
 
   // INITIALISATION
+  applyBackgroundForTab('compteur');
   renderProjectSelector();
   renderProjects();
   renderYarns();
